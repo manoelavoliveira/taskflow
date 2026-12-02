@@ -36,7 +36,7 @@ test('ciclo de vida de uma tarefa: criar, mover e excluir', async ({ page }) => 
         console.log('Confirmação:', dialog.message());
         await dialog.accept();
     });
-    await card.getByRole('button', { name: 'X' }).click();
+    await card.getByRole('button', { name: 'x' }).click();
 
     await expect(page.getByText(nome)).toHaveCount(0);
 
