@@ -95,7 +95,7 @@ function ItemTarefa({
           onClick={onDeletar}
           title="Excluir"
         >
-          ×
+          X
         </button>
       </div>
     </li>
