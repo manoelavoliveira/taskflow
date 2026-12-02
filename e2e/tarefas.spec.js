@@ -21,7 +21,7 @@ test('ciclo de vida de uma tarefa: criar, mover e excluir', async ({ page }) => 
     await fazerLogin(page);
 
     await page.getByTitle('Nova tarefa em A Fazer').click();
-    await page.getByLabel('Tarefa').fill(nome);
+    await page.getByLabel('Tarefa', { exact: true }).fill(nome);
     await page.getByLabel('Prioridade').selectOption({ label: 'Alta' });
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(coluna(page, 'A Fazer').getByText(nome)).toBeVisible();
