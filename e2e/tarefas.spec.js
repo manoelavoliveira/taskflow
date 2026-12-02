@@ -29,14 +29,14 @@ test('ciclo de vida de uma tarefa: criar, mover e excluir', async ({ page }) => 
     await expect(coluna(page, 'A Fazer').getByText(nome)).toBeVisible();
 
     const card = page.getByRole('listitem').filter({ hasText: nome });
-    await card.getByRole('button', { name: '→' }).click();
+    await card.getByRole('button', { name: 'Mover para próxima coluna' }).click();
     await expect(coluna(page, 'Em Andamento').getByText(nome)).toBeVisible();
 
     page.once('dialog', async dialog => {
         console.log('Confirmação:', dialog.message());
         await dialog.accept();
     });
-    await card.getByRole('button', { name: 'x' }).click();
+    await card.getByRole('button', { name: 'Excluir tarefa' }).click();
 
     await expect(page.getByText(nome)).toHaveCount(0);
 

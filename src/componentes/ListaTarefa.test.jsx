@@ -63,7 +63,7 @@ describe("ListaTarefas", () => {
     const user = userEvent.setup();
     const onDeletar = vi.fn();
     render(<ListaTarefas tarefas={tarefasExemplo()} onDeletar={onDeletar} />);
-    const botoesX = screen.getAllByRole("button", { name: "×" });
+    const botoesX = screen.getAllByRole("button", { name: "Excluir tarefa" });
     await user.click(botoesX[1]);
     expect(onDeletar).toHaveBeenCalledWith(2);
   });
